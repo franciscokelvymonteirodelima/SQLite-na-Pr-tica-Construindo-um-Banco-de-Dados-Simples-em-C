@@ -62,3 +62,29 @@ Exemplo:
 db > insert into tabela_exemplo values (1, 'dados de exemplo');
 db > select * from tabela_exemplo;
 ```
+
+## Testes Automatizados (`run_tests.sh`)
+
+Este repositório inclui um script de testes automatizados para validar rapidamente as funcionalidades básicas do banco de dados via CLI.
+
+### Pré-requisitos
+
+* Binário compilado disponível em `./output/main` (veja a seção "Como Compilar e Executar").
+* Permissão de execução no script de testes.
+
+### Como executar
+
+```bash
+chmod +x run_tests.sh
+./run_tests.sh
+```
+
+### O que é testado
+
+* INSERT e SELECT básicos.
+* Tratamento de comandos inválidos (ex.: `.help`, `delete ...`, `insert` sem argumentos).
+* SELECT em tabela vazia.
+* Múltiplos INSERTs seguidos de SELECT (verificação de múltiplas linhas).
+* Casos com espaços extras e variações de maiúsculas/minúsculas (atualmente rejeitados pelo parser atual).
+
+As saídas esperadas incluem mensagens como `Executed.`, listagem de linhas inseridas no formato `(id, username, email)`, e mensagens de erro adequadas para entradas inválidas.
