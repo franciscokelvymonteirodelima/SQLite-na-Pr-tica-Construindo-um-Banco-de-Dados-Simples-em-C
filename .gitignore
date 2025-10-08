@@ -36,6 +36,9 @@
 *.x86_64
 *.hex
 
+# Build output directory
+output/
+
 # Debug files
 *.dSYM/
 *.su
